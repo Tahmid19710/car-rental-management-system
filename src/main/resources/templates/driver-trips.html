@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+<head>
+
+    <title>Driver Trips</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+
+    <style>
+
+
+        .trip-card{
+
+            background:white;
+
+            color:#222;
+
+            border-radius:25px;
+
+            padding:30px;
+
+            box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+            transition:.3s;
+
+        }
+
+
+
+        .trip-card:hover{
+
+            transform:translateY(-10px);
+
+        }
+
+
+
+        .icon{
+
+            font-size:60px;
+
+        }
+
+
+
+        .status{
+
+            padding:8px 15px;
+
+            border-radius:20px;
+
+            font-weight:bold;
+
+        }
+
+
+    </style>
+
+
+</head>
+
+
+
+
+
+<body>
+
+
+
+<nav class="navbar navbar-dark bg-dark">
+
+
+    <div class="container">
+
+
+        <a class="navbar-brand"
+
+           href="/driver">
+
+
+            🏎️ Car Rental System
+
+
+        </a>
+
+
+
+
+
+        <div>
+
+
+            <a href="/driver"
+
+               class="btn btn-outline-light me-2">
+
+
+                🚗 Dashboard
+
+
+            </a>
+
+
+
+
+            <a href="/logout"
+
+               class="btn btn-danger">
+
+
+                🚪 Logout
+
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</nav>
+
+
+
+
+
+
+
+
+
+<div class="container mt-5">
+
+
+
+    <h1 class="text-center text-white mb-5">
+
+
+        🚗 My Assigned Trips
+
+
+    </h1>
+
+
+
+
+
+
+
+
+
+    <div class="row">
+
+
+
+
+
+        <div class="col-md-6 mb-4"
+
+             th:each="trip:${trips}">
+
+
+
+
+
+            <div class="trip-card">
+
+
+
+
+
+                <div class="text-center">
+
+
+                    <div class="icon">
+
+                        📅
+
+                    </div>
+
+
+                    <h3>
+
+                        Trip Details
+
+                    </h3>
+
+
+                </div>
+
+
+
+
+
+
+                <hr>
+
+
+
+
+
+
+
+                <p>
+
+                    <b>Booking ID:</b>
+
+                    <span th:text="${trip.bookingId}"></span>
+
+                </p>
+
+
+
+
+
+
+
+                <p>
+
+                    <b>Booking Code:</b>
+
+                    <span th:text="${trip.bookingCode}"></span>
+
+                </p>
+
+
+
+
+
+
+
+                <p>
+
+                    <b>Pickup:</b>
+
+                    <span th:text="${trip.pickupLocation}"></span>
+
+                </p>
+
+
+
+
+
+
+
+                <p>
+
+                    <b>Drop:</b>
+
+                    <span th:text="${trip.dropLocation}"></span>
+
+                </p>
+
+
+
+
+
+
+
+                <p>
+
+                    <b>Start Time:</b>
+
+                    <span th:text="${trip.startDateTime}"></span>
+
+                </p>
+
+
+
+
+
+
+
+                <p>
+
+                    <b>End Time:</b>
+
+                    <span th:text="${trip.endDateTime}"></span>
+
+                </p>
+
+
+
+
+
+
+
+                <p>
+
+                    <b>Total Amount:</b>
+
+                    <span th:text="${trip.totalAmount}"></span>
+
+                    ৳
+
+                </p>
+
+
+
+
+
+
+
+
+                <p>
+
+                    <b>Status:</b>
+
+
+                    <span class="badge bg-warning"
+
+                          th:text="${trip.status}">
+
+PENDING
+
+</span>
+
+
+                </p>
+
+
+
+
+
+
+
+
+                <hr>
+
+
+
+
+
+
+
+                <h5>
+
+                    Update Trip Status
+
+                </h5>
+
+
+
+
+
+
+
+                <div class="d-grid gap-2">
+
+
+
+
+
+                    <a th:href="@{/driver/status(bookingId=${trip.bookingId})}"
+
+                       class="btn btn-primary">
+
+
+                        🔄 Change Status
+
+
+                    </a>
+
+
+
+
+
+                </div>
+
+
+
+
+
+
+
+            </div>
+
+
+
+
+
+        </div>
+
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <div th:if="${#lists.isEmpty(trips)}"
+
+         class="alert alert-warning text-center">
+
+
+        🚗 No Assigned Trip Found
+
+
+    </div>
+
+
+
+
+
+
+
+
+    <a href="/driver"
+
+       class="btn btn-success mt-4">
+
+
+        ⬅ Back Dashboard
+
+
+    </a>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<footer class="footer mt-5">
+
+
+    <p class="developer">
+
+
+        Developed By Tahmid Anjum Mozumder
+
+
+    </p>
+
+
+</footer>
+
+
+
+
+
+
+
+</body>
+
+</html>

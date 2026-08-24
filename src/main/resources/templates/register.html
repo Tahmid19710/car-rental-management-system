@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+<head>
+
+    <title>Create Account</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+
+    <style>
+
+
+        .register-card{
+
+            border-radius:25px;
+
+            padding:40px;
+
+        }
+
+
+
+        .register-icon{
+
+            font-size:70px;
+
+        }
+
+
+    </style>
+
+
+</head>
+
+
+
+
+
+<body>
+
+
+
+
+<nav class="navbar navbar-dark bg-dark">
+
+
+    <div class="container">
+
+
+        <a class="navbar-brand" href="/">
+
+            🏎️ Car Rental System
+
+        </a>
+
+
+    </div>
+
+
+</nav>
+
+
+
+
+
+
+
+
+
+<div class="container mt-5">
+
+
+
+    <div class="row justify-content-center">
+
+
+
+        <div class="col-md-6">
+
+
+
+
+
+            <div class="card shadow register-card">
+
+
+
+
+
+                <div class="text-center">
+
+
+                    <div class="register-icon">
+
+                        📝
+
+                    </div>
+
+
+
+                    <h2>
+
+                        Create Account
+
+                    </h2>
+
+
+                </div>
+
+
+
+
+
+
+                <hr>
+
+
+
+
+
+
+
+
+
+                <!-- Error Message -->
+
+
+                <div th:if="${error}"
+
+                     class="alert alert-danger text-center">
+
+
+                    <span th:text="${error}">
+
+                        Registration Failed
+
+                    </span>
+
+
+                </div>
+
+
+
+
+
+
+
+
+
+                <form th:action="@{/register/save}"
+
+                      th:object="${user}"
+
+                      method="post">
+
+
+
+
+
+
+
+                    <!-- Name -->
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+
+                            Full Name
+
+                        </label>
+
+
+
+                        <input type="text"
+
+                               class="form-control"
+
+                               th:field="*{name}"
+
+                               placeholder="Enter your name"
+
+                               required>
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <!-- Email -->
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+
+                            Email
+
+                        </label>
+
+
+
+                        <input type="email"
+
+                               class="form-control"
+
+                               th:field="*{email}"
+
+                               placeholder="Enter your email"
+
+                               required>
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <!-- Phone -->
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+
+                            Phone Number
+
+                        </label>
+
+
+
+                        <input type="text"
+
+                               class="form-control"
+
+                               th:field="*{phone}"
+
+                               placeholder="Enter phone number"
+
+                               required>
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <!-- Password -->
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+
+                            Password
+
+                        </label>
+
+
+
+                        <input type="password"
+
+                               class="form-control"
+
+                               th:field="*{password}"
+
+                               placeholder="Create password"
+
+                               required>
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <!-- Role Selection -->
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+
+                            Account Type
+
+                        </label>
+
+
+
+
+                        <select class="form-control"
+
+                                th:field="*{role}"
+
+                                required>
+
+
+
+
+                            <option value="">
+
+                                Select Account Type
+
+                            </option>
+
+
+
+
+
+                            <option value="CUSTOMER">
+
+                                👤 Customer
+
+                            </option>
+
+
+
+
+
+
+                            <option value="DRIVER">
+
+                                🚗 Driver
+
+                            </option>
+
+
+
+
+
+                        </select>
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <!-- NID -->
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+
+                            NID (Optional)
+
+                        </label>
+
+
+
+                        <input type="text"
+
+                               class="form-control"
+
+                               th:field="*{nid}"
+
+                               placeholder="Enter NID">
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <!-- Address -->
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+
+                            Address
+
+                        </label>
+
+
+
+                        <input type="text"
+
+                               class="form-control"
+
+                               th:field="*{address}"
+
+                               placeholder="Enter address">
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <!-- License -->
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+
+                            Driving License (For Driver)
+
+                        </label>
+
+
+
+                        <input type="text"
+
+                               class="form-control"
+
+                               th:field="*{licenseNo}"
+
+                               placeholder="Enter license number">
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <button type="submit"
+
+                            class="btn btn-success w-100">
+
+
+                        📝 Create Account
+
+
+                    </button>
+
+
+
+
+
+
+
+                </form>
+
+
+
+
+
+
+
+
+
+                <hr>
+
+
+
+
+
+
+
+
+
+                <div class="text-center">
+
+
+                    <p>
+
+                        Already have an account?
+
+                    </p>
+
+
+
+
+
+                    <a href="/login"
+
+                       class="btn btn-outline-primary">
+
+
+                        🔐 Login
+
+
+                    </a>
+
+
+
+                </div>
+
+
+
+
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<footer class="footer mt-5">
+
+
+    <p class="developer">
+
+        Developed By Tahmid Anjum Mozumder
+
+    </p>
+
+
+</footer>
+
+
+
+
+
+
+
+</body>
+
+
+</html>

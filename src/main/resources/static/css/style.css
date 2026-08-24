@@ -1,0 +1,78 @@
+body{
+
+    background:linear-gradient(135deg,#005bea,#00c6fb);
+
+    min-height:100vh;
+
+    font-family:Arial, sans-serif;
+
+    color:#222 !important;
+
+}
+
+
+
+h1,h2,h3,h4,h5,h6,
+p,
+span,
+label,
+td,
+th{
+
+    color:#222 !important;
+
+}
+
+
+
+.navbar-brand{
+
+    color:white !important;
+
+}
+
+
+
+.navbar a{
+
+    color:white;
+
+}
+
+
+
+.card{
+
+    color:#222 !important;
+
+}
+
+
+
+.table{
+
+    color:#222 !important;
+
+}
+
+
+
+.footer{
+
+    text-align:center;
+
+    padding:20px;
+
+    color:white !important;
+
+}
+
+
+
+.developer{
+
+    color:white !important;
+
+    font-size:14px;
+
+}
